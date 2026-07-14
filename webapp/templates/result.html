@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="top-bar">
+    <div class="eyebrow">Machine Learning Project</div>
+    <h1>Student Performance Predictor</h1>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <h2>Predicted result</h2>
+      <div class="sub">Based on the details you entered.</div>
+
+      <div class="result-hero">
+        <div class="dial" style="--pct: {{ (prediction / 20 * 100) | round(1) }}">
+          <div class="num">{{ prediction }}<span>/20</span></div>
+        </div>
+        <div class="result-text">
+          {% if prediction >= 10 %}
+            <div class="stamp pass">{{ remark }}</div>
+          {% else %}
+            <div class="stamp risk">{{ remark }}</div>
+          {% endif %}
+          <p>The passing mark in this dataset's grading scale is 10 out of 20.</p>
+        </div>
+      </div>
+
+      <table class="summary-table">
+        <tr><td>Age</td><td>{{ inputs.age }}</td></tr>
+        <tr><td>Mother's / Father's education (0-4)</td><td>{{ inputs.medu }} / {{ inputs.fedu }}</td></tr>
+        <tr><td>Weekly study time</td><td>{{ inputs.studytime }}</td></tr>
+        <tr><td>Past failures</td><td>{{ inputs.failures }}</td></tr>
+        <tr><td>Absences</td><td>{{ inputs.absences }}</td></tr>
+        <tr><td>G1 / G2 (earlier grades)</td><td>{{ inputs.g1 }} / {{ inputs.g2 }}</td></tr>
+      </table>
+
+      <a class="back-link" href="/">&larr; Try another student</a>
+    </div>
+  </div>
+</body>
+</html>

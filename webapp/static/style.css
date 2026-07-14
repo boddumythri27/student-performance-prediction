@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --ink: #1F2A3C;
+  --paper: #F6F3EA;
+  --teal: #3E7C6B;
+  --gold: #C9992E;
+  --charcoal: #2B2B2B;
+  --line: #D8D2C0;
+  --danger: #B5533C;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--charcoal);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.top-bar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 28px 32px;
+}
+
+.top-bar .eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.top-bar h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 28px;
+  margin: 0;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 36px 40px;
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.card h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+.card .sub {
+  color: #6b6558;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 26px;
+}
+
+legend {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--teal);
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #4a453c;
+}
+
+.field .hint {
+  font-size: 11.5px;
+  color: #8a8477;
+  margin-top: 4px;
+}
+
+input[type="number"], select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  background: #fdfcf8;
+  color: var(--charcoal);
+}
+
+input[type="number"]:focus, select:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+}
+
+.submit-row {
+  margin-top: 32px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+button {
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  padding: 13px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+button:hover { background: #336457; }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* --- Result page --- */
+
+.result-hero {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.dial {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(var(--teal) calc(var(--pct) * 1%), #EDE8DA 0);
+}
+
+.dial::before {
+  content: "";
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.dial .num {
+  position: relative;
+  font-family: 'Fraunces', serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dial .num span {
+  font-size: 15px;
+  font-weight: 400;
+  color: #8a8477;
+}
+
+.result-text .stamp {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+.stamp.pass { background: #E4EFE9; color: var(--teal); }
+.stamp.risk { background: #F5E3DC; color: var(--danger); }
+
+.result-text p { margin: 0; color: #4a453c; font-size: 15px; }
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 8px;
+}
+
+.summary-table td {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-table td:first-child { color: #8a8477; width: 55%; }
+.summary-table td:last-child { font-weight: 500; text-align: right; }
+
+.back-link {
+  display: inline-block;
+  margin-top: 28px;
+  color: var(--teal);
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 500;
+}
+.back-link:hover { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .result-hero { flex-direction: column; align-items: flex-start; }
+  .card { padding: 26px 22px; }
+}

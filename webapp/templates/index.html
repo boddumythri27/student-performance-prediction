@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Performance Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="top-bar">
+    <div class="eyebrow">Machine Learning Project</div>
+    <h1>Student Performance Predictor</h1>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <h2>Enter student details</h2>
+      <div class="sub">The model predicts a final grade out of 20, based on 395 real students (UCI dataset).</div>
+
+      <form action="/predict" method="post">
+
+        <fieldset>
+          <legend>Background</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="age">Age</label>
+              <input type="number" id="age" name="age" min="15" max="22" value="17" required>
+            </div>
+            <div class="field">
+              <label for="medu">Mother's education</label>
+              <select id="medu" name="medu">
+                <option value="0">None</option>
+                <option value="1">Primary school</option>
+                <option value="2" selected>5th-9th grade</option>
+                <option value="3">Secondary education</option>
+                <option value="4">Higher education</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fedu">Father's education</label>
+              <select id="fedu" name="fedu">
+                <option value="0">None</option>
+                <option value="1">Primary school</option>
+                <option value="2" selected>5th-9th grade</option>
+                <option value="3">Secondary education</option>
+                <option value="4">Higher education</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="internet">Internet access at home</label>
+              <select id="internet" name="internet">
+                <option value="yes" selected>Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>School life</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="studytime">Weekly study time</label>
+              <select id="studytime" name="studytime">
+                <option value="1">Less than 2 hours</option>
+                <option value="2" selected>2 to 5 hours</option>
+                <option value="3">5 to 10 hours</option>
+                <option value="4">More than 10 hours</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="failures">Past class failures</label>
+              <input type="number" id="failures" name="failures" min="0" max="4" value="0" required>
+            </div>
+            <div class="field">
+              <label for="absences">Absences (days this year)</label>
+              <input type="number" id="absences" name="absences" min="0" max="93" value="4" required>
+            </div>
+            <div class="field">
+              <label for="schoolsup">Extra school support</label>
+              <select id="schoolsup" name="schoolsup">
+                <option value="no" selected>No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="higher">Wants higher education</label>
+              <select id="higher" name="higher">
+                <option value="yes" selected>Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="goout">Going out with friends</label>
+              <select id="goout" name="goout">
+                <option value="1">Very low</option>
+                <option value="2">Low</option>
+                <option value="3" selected>Medium</option>
+                <option value="4">High</option>
+                <option value="5">Very high</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="health">Current health status</label>
+              <select id="health" name="health">
+                <option value="1">Very bad</option>
+                <option value="2">Bad</option>
+                <option value="3" selected>Average</option>
+                <option value="4">Good</option>
+                <option value="5">Very good</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Earlier grades (0–20 scale)</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="g1">1st period grade (G1)</label>
+              <input type="number" id="g1" name="g1" min="0" max="20" value="10" required>
+            </div>
+            <div class="field">
+              <label for="g2">2nd period grade (G2)</label>
+              <input type="number" id="g2" name="g2" min="0" max="20" value="10" required>
+              <div class="hint">This is the single strongest predictor of the final grade.</div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="submit-row">
+          <button type="submit">Predict final grade</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
